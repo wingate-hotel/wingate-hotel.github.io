@@ -81,7 +81,7 @@
   </div>
   <label class="f" data-only="standby"><span data-t="people"></span><input id="people" type="number" min="1" max="9" value="1"></label>
 
-  <div class="notice" data-only="standby"><span data-t="notice1"></span> <span data-t="notice2"></span> <span data-t="notice3"></span></div>
+  <div class="notice" data-only="standby"><span data-t="notice1"></span> <span data-t="privacy"></span></div>
 
   <label class="consent" data-only="standby"><input id="consent" type="checkbox"><span data-t="consent"></span></label>
   <label class="consent" data-only="checkin"><input id="feedback" type="checkbox"><span data-t="feedback"></span></label>
@@ -109,7 +109,7 @@ const PREFIX = 'MALON2:', FORMAT_VERSION = 1;
 const MAX_SIGNATURE_BYTES = 1500, MAX_POINTS = 3000;
 const params = new URLSearchParams(location.search);
 const FORM = "standby";
-const TEXT_VERSIONS = { checkin: 'checkin-2026-11-08', standby: 'standby-2026-11-05' };   // ⛔ אותן גרסאות כמו APPROVED_VERSIONS בשרת
+const TEXT_VERSIONS = { checkin: 'checkin-2026-12-05', standby: 'standby-2026-12-05' };   // ⛔ אותן גרסאות כמו APPROVED_VERSIONS בשרת
 const TEXT_VERSION = TEXT_VERSIONS[FORM];
 const FORM_ID = crypto.randomUUID ? crypto.randomUUID() : '';   // אחד לכל פתיחה של הדף: שליחה כפולה תיעצר בטעינה
 let lang = params.get('lang') === 'en' ? 'en' : 'he';
@@ -121,24 +121,36 @@ const COMMON = {
 const FORMS = {
   checkin: {
     he: { title: 'רישום בדלפק', sub: 'ממלאים ושולחים, ואז ניגשים לדלפק הקבלה', email: 'דוא"ל', send: 'שלח',
-      privacy: 'הפרטים בטופס זה נמסרים למכון וינגייט לצורך רישום הכניסה למלון הספורטאים ויצירת קשר במהלך השהות ובשעת חירום. מסירת הפרטים נדרשת לצורך הרישום. הפרטים נשמרים במאגר המידע של המכון, בשרת בתוך המכון. הטופס נשלח מוצפן בוואטסאפ, ונפתח רק במלון. ניתן לעיין בפרטים הנשמרים עליך, לתקנם או לבקש את מחיקתם בפנייה לקבלת המלון.',
+      privacy: 'המידע שתמסור ישמש את מכון וינגייט ומי מטעמו לצורך רישום הכניסה למלון הספורטאים, יצירת קשר במהלך השהות בו ובשעת חירום וכן לצורכי תפעול ושיפור בקשר להפעלת המלון. מידע נוסף על עיבוד המידע, העברתו במקרים המתאימים וזכויותיך לגביו מופיע במדיניות הפרטיות שלנו. אין חובה חוקית למסור את המידע, אך בלעדיו לא נוכל לספק את השירות.',
       feedback: 'אני מסכים/ה שמלון הספורטאים יפנה אליי בדוא"ל או בטלפון לבקשת משוב על הביקור. אפשר לבטל את ההסכמה בכל עת בפנייה לקבלה.',
       declaration: 'אני מאשר/ת שנכנסתי למלון הספורטאים וקיבלתי מפתח לחדר. במהלך השהות באחריותי לשמור על תקינות הציוד בחדר ולהחזיר את השלטים והמפתח ביציאה.' },
     en: { title: 'Check-in form', sub: 'Fill in, send, and go to the reception desk', email: 'Email', send: 'Send',
-      privacy: "The details in this form are provided to the Wingate Institute for registering your stay at the Athletes' Hotel and for contacting you during your stay and in an emergency. Providing them is required for registration. They are kept in the Institute's database on a server inside the Institute. The form is sent encrypted over WhatsApp and is opened only at the hotel. You may review, correct, or ask to delete the details kept about you by contacting the hotel reception.",
+      privacy: "The information you provide will be used by the Wingate Institute and those acting on its behalf to register your check-in at the Athletes' Hotel, to contact you during your stay and in an emergency, and for operating and improving the hotel. Further information on how the information is processed, when it may be transferred, and your rights regarding it appears in our privacy policy. You are not legally required to provide the information, but without it we will not be able to provide the service.",
       feedback: "I agree that the Athletes' Hotel may contact me by email or phone to ask for feedback on my stay. I can withdraw this consent at any time by contacting reception.",
       declaration: "I confirm that I have checked in to the Athletes' Hotel and received a room key. During my stay I am responsible for keeping the room's equipment in good condition and for returning the remote controls and the key at check-out." },
   },
   standby: {
     he: { title: 'רשימת המתנה לחדר', sub: 'מלון הספורטאים · מכון וינגייט', from: 'תאריך הגעה', to: 'תאריך יציאה', people: 'מספר נפשות', send: 'שליחה',
-      notice1: 'הרישום ברשימה אינו הזמנה ואינו מבטיח חדר. הפרטים נמסרים למכון וינגייט לצורך רישום ברשימת ההמתנה ויצירת קשר אם יתפנה חדר, ומוצגים לקבלה ולהנהלת המלון בלבד.', notice2: 'הפרטים נמחקים שבועיים אחרי התאריך המבוקש.', notice3: 'אפשר לעיין בפרטים, לתקן אותם או לבקש למחוק אותם בפנייה לקבלה.',
+      notice1: 'הרישום ברשימה אינו הזמנה ואינו מבטיח חדר.',
+      privacy: 'המידע שתמסור ישמש את מכון וינגייט ומי מטעמו לצורך רישומך ברשימת ההמתנה למלון הספורטאים, יצירת קשר במקרה שבו התפנה חדר וכן לצורכי תפעול ושיפור בקשר להפעלת המלון. מידע נוסף על עיבוד המידע, העברתו במקרים המתאימים וזכויותיך לגביו מופיע במדיניות הפרטיות שלנו. אין חובה חוקית למסור את המידע, אך בלעדיו לא נוכל לספק את השירות.',
       consent: 'אני מסכים/ה שמלון הספורטאים יפנה אליי בטלפון או בהודעת וואטסאפ אם יתפנה חדר בתאריכים שביקשתי. אפשר לבטל את ההסכמה בכל עת בפנייה לקבלה.' },
     en: { title: 'Room waiting list', sub: "Athletes' Hotel · Wingate Institute", from: 'Arrival date', to: 'Departure date', people: 'Number of guests', send: 'Send',
-      notice1: 'Joining the list is not a booking and does not guarantee a room. Your details are given to the Wingate Institute to register you on the waiting list and to contact you if a room becomes available, and are shown only to reception and hotel management.', notice2: 'Your details are deleted two weeks after the requested date.', notice3: 'You may review, correct, or ask to delete them by contacting reception.',
+      notice1: 'Joining the list is not a booking and does not guarantee a room.',
+      privacy: "The information you provide will be used by the Wingate Institute and those acting on its behalf to register you on the waiting list for the Athletes' Hotel, to contact you if a room becomes available, and for operating and improving the hotel. Further information on how the information is processed, when it may be transferred, and your rights regarding it appears in our privacy policy. You are not legally required to provide the information, but without it we will not be able to provide the service.",
       consent: "I agree that the Athletes' Hotel may contact me by phone or WhatsApp message if a room becomes available on the dates I requested. I can withdraw this consent at any time by contacting reception." },
   },
 };
 const t = (k) => FORMS[FORM][lang][k] ?? COMMON[lang][k];
+// ⬅ 5.12, פריט 78: "מדיניות הפרטיות שלנו" בנוסח הפרטיות הוא קישור. נבנה ב-DOM: הנוסח נשאר טקסט, בלי HTML
+const POLICY_URL = 'https://wingate.org.il/mp/';
+const POLICY_WORDS = { he: 'מדיניות הפרטיות שלנו', en: 'privacy policy' };
+function linkPolicy(el) {
+  const text = el.textContent, words = POLICY_WORDS[lang], at = text.indexOf(words);
+  if (at < 0) return;
+  const a = document.createElement('a');
+  a.href = POLICY_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = words;
+  el.replaceChildren(document.createTextNode(text.slice(0, at)), a, document.createTextNode(text.slice(at + words.length)));
+}
 const W = 320, H = 120, PAD = 4;   // רשת החתימה: הוקטורים נשמרים במספרים שלמים, בלי קשר לגודל המסך
 
 const $ = (id) => document.getElementById(id);
@@ -146,6 +158,7 @@ function paint() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== FORM; el.style.display = el.dataset.only !== FORM ? 'none' : ''; });
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) ?? ''; });
+  document.querySelectorAll('[data-t="privacy"]').forEach(linkPolicy);
   $('lang').textContent = t('langBtn');
   $('name').placeholder = lang === 'he' ? 'שם' : 'Name';
   $('phone').placeholder = '050-0000000';
