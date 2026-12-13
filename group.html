@@ -112,11 +112,11 @@ const TEXT = {
     declaration: 'אני, ראש הקבוצה, מאשר/ת בשם אורחי הקבוצה שהפרטים שנמסרו נכונים. במהלך השהות באחריות הקבוצה לשמור על תקינות הציוד בחדרים ולהחזיר את השלטים והמפתחות ביציאה.',
     groupTitle: "צ'ק-אין לקבוצה", groupSub: 'מלון הספורטאים · מכון וינגייט', leader: 'ראש הקבוצה', rooms: 'החדרים של הקבוצה',
     guestN: (i) => `אורח ${i}`,
-    roomK: (k, n) => `חדר ${k} מתוך ${n}`, order: 'הזמנה', fillMe: 'אמלא אני', filled: '✓ מילאתי', edit: 'ערוך',
+    roomK: (k, n) => `חדר ${k} מתוך ${n}`, order: 'הזמנה', fillMe: 'הוספת פרטי האורחים', filled: '✓ הפרטים נשמרו', done: 'שמירת החדר', edit: 'ערוך',
     count: (o, r, g) => `${o} ${o === 1 ? 'הזמנה' : 'הזמנות'} · ${r} חדרים · ${g} אורחים`, states: (a, c) => `מולא ${a} · חסר ${c}`,
     // ⚠ הצעה, לא אושר:
-    done: 'סיימתי', broken: 'הקישור לא שלם. בקשו מהקבלה קישור חדש.', noRoomName: 'חסר שם לאורח 1', noGuestName: 'יש אורח בלי שם', badGuestPhone: 'טלפון של אורח לא תקין', badGuestEmail: 'דוא"ל של אורח לא תקין',
-    openRoom: 'יש חדר פתוח למילוי. לחצו "סיימתי"', tooLong: 'ההודעה ארוכה מדי. שלחו עכשיו חלק מהחדרים, ואת השאר שלחו אחר כך מאותו קישור',
+    broken: 'הקישור לא שלם. בקשו מהקבלה קישור חדש.', noRoomName: 'חסר שם לאורח 1', noGuestName: 'יש אורח בלי שם', badGuestPhone: 'טלפון של אורח לא תקין', badGuestEmail: 'דוא"ל של אורח לא תקין',
+    openRoom: 'יש חדר פתוח למילוי. לחצו "שמירת החדר"', tooLong: 'ההודעה ארוכה מדי. שלחו עכשיו חלק מהחדרים, ואת השאר שלחו אחר כך מאותו קישור',
     ready: 'הטופס הוצפן. לחצו למטה ושלחו בוואטסאפ.', opened: 'וואטסאפ נפתח. לחצו שם על שליחה.', noName: 'חסר שם', noPhone: 'חסר טלפון', badPhone: 'מספר הטלפון לא תקין', noSig: 'חסרה חתימה', longSig: 'החתימה ארוכה מדי. נקו וחתמו שוב', noHttps: 'הדף לא נפתח בחיבור מאובטח. פתחו שוב את הקישור',
   },
   en: {
@@ -126,10 +126,10 @@ const TEXT = {
     declaration: "I, the group leader, confirm on behalf of the group's guests that the details provided are correct. During the stay the group is responsible for keeping the rooms' equipment in good condition and for returning the remote controls and the keys at check-out.",
     groupTitle: 'Group check-in', groupSub: "Athletes' Hotel · Wingate Institute", leader: 'Group leader', rooms: "The group's rooms",
     guestN: (i) => `Guest ${i}`,
-    roomK: (k, n) => `Room ${k} of ${n}`, order: 'Booking', fillMe: "I'll fill it in", filled: '✓ Filled in', edit: 'Edit',
+    roomK: (k, n) => `Room ${k} of ${n}`, order: 'Booking', fillMe: 'Add guest details', filled: '✓ Details saved', done: 'Save room', edit: 'Edit',
     count: (o, r, g) => `${o} ${o === 1 ? 'booking' : 'bookings'} · ${r} rooms · ${g} guests`, states: (a, c) => `Filled ${a} · missing ${c}`,
-    done: 'Done', broken: 'The link is incomplete. Ask reception for a new link.', noRoomName: 'Guest 1 name is missing', noGuestName: 'A guest has no name', badGuestPhone: "A guest's phone is not valid", badGuestEmail: "A guest's email is not valid",
-    openRoom: 'A room is still open. Tap "Done"', tooLong: 'The message is too long. Send some of the rooms now, and the rest later from the same link',
+    broken: 'The link is incomplete. Ask reception for a new link.', noRoomName: 'Guest 1 name is missing', noGuestName: 'A guest has no name', badGuestPhone: "A guest's phone is not valid", badGuestEmail: "A guest's email is not valid",
+    openRoom: 'A room is still open. Tap "Save room"', tooLong: 'The message is too long. Send some of the rooms now, and the rest later from the same link',
     ready: 'The form is encrypted. Tap below and send it on WhatsApp.', opened: 'WhatsApp is open. Tap send there.', noName: 'Name is missing', noPhone: 'Phone is missing', badPhone: 'The phone number is not valid', noSig: 'Signature is missing', longSig: 'The signature is too long. Clear it and sign again', noHttps: 'This page did not open over a secure connection. Open the link again',
   },
 };
